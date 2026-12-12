@@ -97,6 +97,10 @@ test("Рецепт доступен только в исходном профи�
 });
 
 test("Иллюстрации открываются из папки сайта", async ({ page, baseURL }) => {
+  await expect(
+    page.getByRole("heading", { name: "Войти в дневник" }),
+  ).toBeVisible();
+  await expect(page.locator("img.cup")).toBeVisible();
   const images = ["hot-black", "hot-milk", "cold-black", "cold-milk", "shelf"];
   for (const name of images) {
     const url = new URL("images/" + name + ".png", baseURL).href;
@@ -111,6 +115,7 @@ test("Иллюстрации открываются из папки сайта",
     "/vot-ono-coffee/images/hot-black.png",
   );
   await login(page, email);
+  await expect(page.locator("img.shelf")).toBeVisible();
   await expect(page.locator("img.shelf")).toHaveAttribute(
     "src",
     "/vot-ono-coffee/images/shelf.png",
