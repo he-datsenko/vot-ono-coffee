@@ -7,7 +7,11 @@ export default function HomePage({ model, open, create, showLegacy, onLater }) {
   );
   return (
     <>
-      <img className="shelf" src="/images/shelf.png" alt="" />
+      <img
+        className="shelf"
+        src={import.meta.env.BASE_URL + "images/shelf.png"}
+        alt=""
+      />
       {model.legacy && showLegacy && (
         <MigrationCard model={model} onLater={onLater} />
       )}

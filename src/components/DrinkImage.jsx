@@ -7,7 +7,7 @@ export default function DrinkImage({
   const cup = (
     <img
       className="cup"
-      src={"/images/" + image + ".png"}
+      src={import.meta.env.BASE_URL + "images/" + image + ".png"}
       alt={preview ? "" : label}
     />
   );

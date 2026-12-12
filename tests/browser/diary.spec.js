@@ -5,7 +5,7 @@ const recipe = "Утренний";
 const button = (page, name) => page.getByRole("button", { name, exact: true });
 
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await page.goto("./");
 });
 
 async function submitEmail(page, address) {
@@ -94,4 +94,25 @@ test("Рецепт доступен только в исходном профи�
   await page.getByRole("button", { name: /Утренний/ }).click();
   await expect(page.getByRole("heading", { name: recipe })).toBeVisible();
   await expect(page.getByText("10 с", { exact: true })).toBeVisible();
+});
+
+test("Иллюстрации открываются из папки сайта", async ({ page, baseURL }) => {
+  const images = ["hot-black", "hot-milk", "cold-black", "cold-milk", "shelf"];
+  for (const name of images) {
+    const url = new URL("images/" + name + ".png", baseURL).href;
+    await page.evaluate(async (src) => {
+      const image = new Image();
+      image.src = src;
+      await image.decode();
+    }, url);
+  }
+  await expect(page.locator("img.cup")).toHaveAttribute(
+    "src",
+    "/vot-ono-coffee/images/hot-black.png",
+  );
+  await login(page, email);
+  await expect(page.locator("img.shelf")).toHaveAttribute(
+    "src",
+    "/vot-ono-coffee/images/shelf.png",
+  );
 });
