@@ -1,0 +1,23 @@
+:root {
+  color-scheme: light;
+  --coffee-bg: #fff8eb;
+  --coffee-surface: #fffcf6;
+  --coffee-soft: #f0e5cc;
+  --coffee-text: #51392e;
+  --coffee-muted: #76604f;
+  --coffee-primary: #805039;
+  --coffee-on-primary: #fff8eb;
+  --coffee-primary-hover: #6e412e;
+  --coffee-caramel: #d7a879;
+  --coffee-line: #e3d4bc;
+  --coffee-control-line: #987e67;
+  --coffee-success-bg: #e4ead7;
+  --coffee-success-text: #435333;
+  --coffee-review-bg: #f6e6c8;
+  --coffee-review-text: #70501e;
+  --coffee-error-bg: #f8e3dd;
+  --coffee-error-text: #873d32;
+  --coffee-focus: #6b7041;
+  --rounded-box: 20px;
+  --rounded-btn: 12px;
+}

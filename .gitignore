@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+Thumbs.db
+Desktop.ini
+._*
+__MACOSX/
+*.zip
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+secrets/
+credentials.json
+*.log
